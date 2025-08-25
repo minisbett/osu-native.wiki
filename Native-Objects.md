@@ -1,5 +1,5 @@
 # `IOsuNativeObject<T>`
-Classes marked as a native object via `osu.Native.Compiler.IOsuNativeObject<T>` will source-generate a native struct representation of the object. Inside these classes, the `osu.Native.Compiler.OsuNativeField` and `osu.Native.Compiler.OsuNativeFunction` attributes apply.
+Classes marked as a native object via `IOsuNativeObject<T>` will source-generate a native struct representation of the object. Inside these classes, the `OsuNativeField` and `OsuNativeFunction` attributes apply.
 
 These structs act as a native representation of the managed object, containing the handle to the managed object (see Managed Handles) and potentially other fields (see OsuNativeField).
 
