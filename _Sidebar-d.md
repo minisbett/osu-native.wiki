@@ -1,1 +1,0 @@
-Contains documentation of the internal workings of osu-native.
