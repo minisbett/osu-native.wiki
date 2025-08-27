@@ -75,7 +75,7 @@ private static ErrorCode Beatmap_Foo(global::osu.Native.Objects.ManagedObjectHan
     }
 }
 ```
-# ManagedObjectHandle<T>
+# ManagedObjectHandle\<T>
 A `ManagedObjectHandle<T>` represents a reference to a managed object inside osu-native, and is natively depicted by a signed 32-bit integer:
 ```cs
 internal struct ManagedObjectHandle<T>
