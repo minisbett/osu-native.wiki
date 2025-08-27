@@ -1,7 +1,7 @@
 # `IOsuNativeObject<T>`
 Classes marked as a native object via `IOsuNativeObject<T>` will source-generate a native struct representation of the object. Inside these classes, the `OsuNativeField` and `OsuNativeFunction` attributes apply.
 
-These structs act as a native representation of the managed object, containing the handle to the managed object (see [ManagedObjectHandle<T>](#ManagedObjectHandle)) and potentially other fields (see [OsuNativeField](#OsuNativeField)). They are supposed to be returned to the caller, passing back the handle and optionally additional information.
+These structs act as a native representation of the managed object, containing the handle to the managed object (see [ManagedObjectHandle<T>](#ManagedObjectHandleT)) and potentially other fields (see [OsuNativeField](#OsuNativeField)). They are supposed to be returned to the caller, passing back the handle and optionally additional information.
 
 The name of the struct is determined by the class name, prefixing it with `Native` and trimming off a potential suffix `Object` (eg. `BeatmapObject` -> `NativeBeatmap`).
 
