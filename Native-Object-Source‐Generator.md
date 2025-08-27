@@ -1,7 +1,7 @@
 # `IOsuNativeObject<T>`
 Classes marked as a native object via `IOsuNativeObject<T>` will source-generate a native struct representation of the object. Inside these classes, the `OsuNativeField` and `OsuNativeFunction` attributes apply.
 
-These structs act as a native representation of the managed object, containing the handle to the managed object (see (to be added)) and potentially other fields (see [OsuNativeField](#OsuNativeField)). They are supposed to be returned to the caller, passing back the handle and optionally additional information.
+These structs act as a native representation of the managed object, containing the handle to the managed object (see [ManagedObjectHandle<T>](#ManagedObjectHandle-T)) and potentially other fields (see [OsuNativeField](#OsuNativeField)). They are supposed to be returned to the caller, passing back the handle and optionally additional information.
 
 The name of the struct is determined by the class name, prefixing it with `Native` and trimming off a potential suffix `Object` (eg. `BeatmapObject` -> `NativeBeatmap`).
 
@@ -75,3 +75,13 @@ private static ErrorCode Beatmap_Foo(global::osu.Native.Objects.ManagedObjectHan
     }
 }
 ```
+# ManagedObjectHandle<T>
+A `ManagedObjectHandle<T>` represents a reference to a managed object inside osu-native, and is natively depicted by a signed 32-bit integer:
+```cs
+internal struct ManagedObjectHandle<T>
+{
+    public int Id;
+}
+```
+
+On structs that are a native representation of a managed object, this handle will always be the first element in the struct layout. This handle is supposed to be stored by the caller to reference the managed object in function calls later on, and is often used in the parameter for it.
