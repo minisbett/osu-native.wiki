@@ -9,5 +9,4 @@ The error message can be retrieved using this function:
 uint8_t* ErrorHandler_GetLastMessage(void);
 ```
 
-## Error Codes
 The error codes and their meaning can be found [here](https://github.com/minisbett/osu-native/blob/master/osu.Native/ErrorCode.cs).
