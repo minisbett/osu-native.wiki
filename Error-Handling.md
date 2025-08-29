@@ -1,6 +1,6 @@
 Every function returns an error code, indicating a specific or unspecific error. Optionally, extended information in a string format can be retrieved.
 
-Every CLR-exception is catched at the FFI boundary and turned into an "error" in the context of osu-natives' error handling. The error code will be `Failure` (127), and the error message will contain the exceptions' message and stack trace.
+Every CLR-exception is catched at the FFI-boundary and turned into an "error" in the context of osu-natives' error handling. The error code will be `Failure` (127), and the error message will contain the exceptions' message and stack trace.
 
 Functions may also return specific error codes, optionally including additional information in an error message.
 
