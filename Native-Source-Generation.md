@@ -46,12 +46,12 @@ internal unsafe struct NativeBeatmap
 ```
 
 # `OsuNativeFunction`
-Methods in an `IOsuNativeObject` marked with the `OsuNativeFunction` attribute generate a corresponding native function (`UnmanagedCallersOnly`). The return type of these methods must be an `ErrorCode` (see (to be added)), and they must be static.
+Methods in an `IOsuNativeObject` marked with the `OsuNativeFunction` attribute generate a corresponding native function (`UnmanagedCallersOnly`). The return type of these methods must be an `ErrorCode` (see [Error Handling](/minisbett/osu-native/wiki/Error-Handling)), and they must be static.
 
 The name of the native functions is determined by the method name and class name, using the object name (parsed the same way as the native structs) as a prefix (eg. `BeatmapObject` and `GetTitle` -> `Beatmap_GetTitle`).
 
 **Example:**  
-source
+*source*
 ```cs
 public partial class BeatmapObject : IOsuNativeObject<FlatWorkingBeatmap>
 {
@@ -59,7 +59,7 @@ public partial class BeatmapObject : IOsuNativeObject<FlatWorkingBeatmap>
     private static ErrorCode Foo(ManagedObjectHandle<FlatWorkingBeatmap> beatmapHandle) => ...;
 }
 ```
-generated
+*generated*
 ```cs
 [UnmanagedCallersOnly(EntryPoint = "Beatmap_Foo", CallConvs = [typeof(CallConvCdecl)])]
 private static ErrorCode Beatmap_Foo(global::osu.Native.Objects.ManagedObjectHandle<global::osu.Game.Beatmaps.FlatWorkingBeatmap> beatmapHandle)
