@@ -4,11 +4,11 @@ Every CLR-exception is catched at the FFI-boundary and turned into an "error" in
 
 Functions may also return specific error codes, optionally including additional information in an error message.
 
-The error message can be retrieved using this function:
+A pointer to the error message can be retrieved using this function:
 ```c
 const uint8_t* ErrorHandler_GetLastMessage(void);
 ```
 
-The error message returned by this function is thread-specific, and thus only returns the last message issued in the current theread.
+The returned pointer is thread-specific, and thus only returns the last message issued in the current theread.
 
 The error codes and their meaning can be found [here](https://github.com/minisbett/osu-native/blob/master/osu.Native/ErrorCode.cs).
