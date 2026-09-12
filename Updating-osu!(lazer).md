@@ -3,7 +3,7 @@ This page describes the process of updating osu-native to target a newer version
 ### Steps
 
 1. Bump all `ppy.osu.Game.*` nuget packages to the desired version
-2. *Update the attributes structs according to osu!(lazer) classes
+2. *Update the difficulty and performance attributes structs according to osu!(lazer) classes
 3. *Re-generate difficulty and performance calculation unit tests via [this osu-tools branch](https://github.com/minisbett/osu-tools/tree/osu-native-tests) (make sure it uses the same osu!(lazer) version) via the commands found [below](#unit-tests-generation-commands)
 4. Run unit tests and confirm all tests pass
 5. Compile a binary to generate an MSTAT file, open it with [this sizoscope branch](https://github.com/minisbett/sizoscope/tree/master) and click the "R" in the toolbox to generate a new `osu.Native/ILLink.Substitutions.xml` (copied to clipboard)
