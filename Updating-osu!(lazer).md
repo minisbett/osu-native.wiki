@@ -8,6 +8,8 @@ This page describes the process of updating osu-native to target a newer version
 4. Run unit tests and confirm all tests pass
 5. Compile a binary to generate an MSTAT file, open it with [this sizoscope branch](https://github.com/minisbett/sizoscope/tree/master) and click the "R" in the toolbox to generate a new `osu.Native/ILLink.Substitutions.xml` (copied to clipboard)
 
+*if difficulty and performance calculations changed
+
 ### Unit tests generation commands
 **osu**
 ```
